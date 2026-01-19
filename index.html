@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Chiquis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #d4af37;
+            --noche: #0a0e17;
+            --rosa-sobre: #e8a5a5;
+            --rosa-oscuro: #d38d8d;
+            --vino: #8b0000;
+        }
+
+        body {
+            margin: 0;
+            background: var(--noche);
+            color: white;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Fondo de Estrellas Fugaces */
+        .fondo {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        .estrella-fugaz {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            opacity: 0;
+            animation: shooting 3s linear infinite;
+        }
+
+        @keyframes shooting {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            20% { transform: translateX(-400px) translateY(400px); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .escena {
+            position: relative;
+            width: 340px;
+            height: 350px; /* Espacio reservado para que la carta no suba de más */
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* DISEÑO DEL SOBRE */
+        .sobre {
+            width: 340px;
+            height: 220px;
+            background: var(--rosa-sobre);
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border-radius: 5px;
+        }
+
+        /* Partes del sobre para que se vea más realista */
+        .solapa {
+            position: absolute;
+            top: 0; z-index: 5;
+            width: 0; height: 0;
+            border-top: 125px solid #f2bcbc;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.3s;
+        }
+
+        .abierto .solapa {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .bolsillo {
+            position: absolute;
+            bottom: 0;
+            width: 340px;
+            height: 220px;
+            background: var(--rosa-sobre);
+            z-index: 4;
+            border-radius: 5px;
+            box-shadow: inset 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Sello de Cera */
+        .sello {
+            position: absolute;
+            top: 45%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px; height: 50px;
+            background: var(--vino);
+            border-radius: 50%;
+            z-index: 6;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+            border: 2px solid #5e0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: opacity 0.3s;
+        }
+
+        .abierto .sello { opacity: 0; }
+
+        /* LA CARTA: Ahora se sobrepone con precisión */
+        .carta {
+            width: 310px;
+            height: 200px;
+            background: #fffdf9;
+            position: absolute;
+            bottom: 10px; 
+            left: 15px;
+            padding: 25px;
+            color: #333;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            transition: transform 0.8s ease-in-out, height 0.8s;
+            z-index: 2; /* Empieza dentro */
+            box-sizing: border-box;
+            text-align: center;
+            line-height: 1.4;
+            border: 1px solid #eee;
+        }
+
+        /* Cuando el sobre se abre, la carta se desplaza y se queda encima */
+        .abierto .carta {
+            transform: translateY(-110px); /* Sube pero se mantiene unida al sobre */
+            z-index: 10; /* Pasa al frente de todo */
+            height: 260px; /* Se expande un poco para mostrar el mensaje */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .firma {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        /* INTERFAZ */
+        .interfaz {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        #contador {
+            font-size: 1.2rem;
+            color: var(--oro);
+            margin-bottom: 20px;
+        }
+
+        .btn-magico {
+            background: transparent;
+            border: 1px solid var(--oro);
+            color: var(--oro);
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display';
+            transition: 0.4s;
+        }
+
+        .btn-magico:hover {
+            background: var(--oro);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fondo" id="estrellas"></div>
+    <div id="player" style="display:none;"></div>
+
+    <div class="escena" id="mainContainer" onclick="this.classList.toggle('abierto')">
+        <div class="sobre">
+            <div class="solapa"></div>
+            <div class="bolsillo"></div>
+            <div class="sello">❤️</div>
+            <div class="carta" onclick="event.stopPropagation()">
+                <div>
+                    Feliz cumpleaños chiquis, espero que cumplas muchos mas y que estén llenos de felicidad, tqm por parte de todos <3
+                </div>
+                <div class="firma">
+                    - De parte de Kit, Zar y Mustain
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="interfaz">
+        <div id="contador">Cargando...</div>
+        <button class="btn-magico" id="btnMusica" onclick="reproducir()">🎵 Activar Música</button>
+        <p style="font-size: 0.8rem; opacity: 0.5; margin-top: 15px;">(Presiona el sobre para leer)</p>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // --- FECHA ---
+        const fechaCumple = new Date("January 22, 2026 00:00:00").getTime();
+        function actualizarReloj() {
+            const ahora = new Date().getTime();
+            const d = Math.floor((fechaCumple - ahora) / (1000 * 60 * 60 * 24));
+            const h = Math.floor(((fechaCumple - ahora) % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor(((fechaCumple - ahora) % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor(((fechaCumple - ahora) % (1000 * 60)) / 1000);
+            document.getElementById("contador").innerHTML = d < 0 ? "✨ ¡FELIZ CUMPLEAÑOS! ✨" : `Faltan: ${d}d ${h}h ${m}m ${s}s`;
+        }
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+
+        // --- MÚSICA ---
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', { height: '0', width: '0', videoId: 'LsGWTzhAt1w' });
+        }
+        function reproducir() {
+            if (player && player.playVideo) {
+                player.playVideo();
+                document.getElementById('btnMusica').innerText = "🎶 Sonando...";
+            }
+        }
+
+        // --- ESTRELLAS ---
+        const fondo = document.getElementById('estrellas');
+        function crearEstrella() {
+            const estrella = document.createElement('div');
+            estrella.className = 'estrella-fugaz';
+            estrella.style.left = Math.random() * 100 + 'vw';
+            estrella.style.top = Math.random() * 40 + 'vh';
+            fondo.appendChild(estrella);
+            setTimeout(() => estrella.remove(), 3000);
+        }
+        setInterval(crearEstrella, 1200);
+    </script>
+</body>
+</html>
